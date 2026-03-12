@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberLab Junior | Simulador de Entrenamiento</title>
+  <meta
+    name="description"
+    content="Juego básico pero completo de ciberseguridad para personas junior. Practica phishing, contraseñas, acceso seguro y respuesta a incidentes."
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Cyber Range Formativo</p>
+        <h1>CyberLab Junior</h1>
+        <p class="hero-text">
+          Un simulador de entrenamiento para personas que empiezan en ciberseguridad.
+          Resuelve escenarios reales, aprende a decidir con criterio y construye hábitos
+          útiles para tu primer rol técnico.
+        </p>
+        <div class="hero-actions">
+          <button class="primary-btn" id="start-training">Iniciar entrenamiento</button>
+          <button class="secondary-btn" id="reset-progress">Reiniciar progreso</button>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="panel-label">Ruta actual</div>
+        <div class="panel-route">Junior Analyst Onboarding</div>
+        <div class="metrics-grid">
+          <article>
+            <span class="metric-label">Misiones</span>
+            <strong id="hero-missions">0 / 0</strong>
+          </article>
+          <article>
+            <span class="metric-label">Puntaje</span>
+            <strong id="hero-score">0</strong>
+          </article>
+          <article>
+            <span class="metric-label">Rango</span>
+            <strong id="hero-rank">En preparación</strong>
+          </article>
+        </div>
+        <div class="hero-note">
+          Tu objetivo no es memorizar respuestas: es aprender a pensar como alguien que protege sistemas,
+          usuarios y procesos.
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="mission-column">
+        <div class="section-title">
+          <p class="eyebrow">Fase 01</p>
+          <h2>Mapa de misiones</h2>
+        </div>
+        <div class="mission-list" id="mission-list"></div>
+      </section>
+
+      <section class="stage-column">
+        <div class="section-title">
+          <p class="eyebrow">Simulación activa</p>
+          <h2 id="stage-title">Selecciona una misión para comenzar</h2>
+        </div>
+
+        <article class="stage-card" id="stage-card">
+          <div class="welcome-state" id="welcome-state">
+            <div class="welcome-badge">Academia operativa</div>
+            <h3>Entrenamiento guiado, no examen sorpresa</h3>
+            <p>
+              Cada misión te presenta una situación común para perfiles junior: correos sospechosos,
+              higiene de contraseñas, decisiones de acceso y respuesta inicial a incidentes.
+            </p>
+            <div class="welcome-grid">
+              <article>
+                <strong>1.</strong>
+                <span>Lee el contexto y detecta la señal importante.</span>
+              </article>
+              <article>
+                <strong>2.</strong>
+                <span>Elige una acción y valida tu razonamiento.</span>
+              </article>
+              <article>
+                <strong>3.</strong>
+                <span>Revisa la explicación para reforzar el criterio técnico.</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="challenge-shell hidden" id="challenge-shell">
+            <div class="challenge-header">
+              <div>
+                <p class="challenge-mission" id="challenge-mission"></p>
+                <h3 id="challenge-question"></h3>
+              </div>
+              <div class="challenge-counter" id="challenge-counter"></div>
+            </div>
+
+            <p class="challenge-context" id="challenge-context"></p>
+
+            <div class="challenge-extra" id="challenge-extra"></div>
+
+            <div class="options-grid" id="options-grid"></div>
+
+            <div class="sequence-builder hidden" id="sequence-builder">
+              <div class="sequence-target">
+                <div class="mini-label">Orden seleccionado</div>
+                <div class="sequence-slots" id="sequence-slots"></div>
+              </div>
+              <div class="sequence-actions">
+                <button class="secondary-btn small" id="clear-sequence">Limpiar orden</button>
+              </div>
+            </div>
+
+            <div class="feedback-box hidden" id="feedback-box"></div>
+
+            <div class="stage-actions">
+              <button class="secondary-btn" id="check-answer">Validar respuesta</button>
+              <button class="primary-btn hidden" id="next-step">Siguiente reto</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <aside class="intel-column">
+        <div class="section-title">
+          <p class="eyebrow">Panel de progreso</p>
+          <h2>Tu tablero</h2>
+        </div>
+
+        <article class="intel-card">
+          <div class="stat-row">
+            <span>Progreso total</span>
+            <strong id="progress-percent">0%</strong>
+          </div>
+          <div class="progress-bar">
+            <span id="progress-fill"></span>
+          </div>
+
+          <div class="stats-stack">
+            <div class="stat-row">
+              <span>Puntaje acumulado</span>
+              <strong id="score-value">0</strong>
+            </div>
+            <div class="stat-row">
+              <span>Respuestas correctas</span>
+              <strong id="correct-value">0</strong>
+            </div>
+            <div class="stat-row">
+              <span>Rango actual</span>
+              <strong id="rank-value">En preparación</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="intel-card">
+          <div class="mini-label">Insignias de aprendizaje</div>
+          <div class="badge-list" id="badge-list"></div>
+        </article>
+
+        <article class="intel-card">
+          <div class="mini-label">Manual rápido</div>
+          <ul class="tip-list">
+            <li>Desconfía de la urgencia artificial y de los enlaces disfrazados.</li>
+            <li>Una buena contraseña es larga, única y difícil de reutilizar.</li>
+            <li>Antes de conceder acceso, confirma identidad, contexto y necesidad.</li>
+            <li>Ante un incidente, contener y escalar suele ser mejor que improvisar.</li>
+          </ul>
+        </article>
+
+        <article class="intel-card summary-card">
+          <div class="mini-label">Evaluación final</div>
+          <h3 id="summary-title">Aún no hay suficiente actividad</h3>
+          <p id="summary-text">
+            Completa las misiones para recibir una lectura más precisa sobre tu criterio operativo.
+          </p>
+        </article>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
